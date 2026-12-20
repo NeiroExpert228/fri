@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Как собрать и разобрать ПК — понятный текстовый гайд</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:#0b1018;color:#e6edf7;line-height:1.75;
+    font-size:16px;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:40px 22px 80px}
+
+  header{
+    text-align:center;padding:50px 20px 40px;
+    border-bottom:1px solid #1c2636;margin-bottom:40px;
+  }
+  header h1{
+    font-size:2.1rem;line-height:1.25;margin-bottom:14px;color:#fff;
+  }
+  header p{color:#93a3ba;font-size:1.05rem;max-width:600px;margin:0 auto}
+  .meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .meta span{
+    background:#141d2b;border:1px solid #24324a;
+    padding:6px 14px;border-radius:20px;font-size:.82rem;color:#7fb0ff;
+  }
+
+  .toc{
+    background:#111927;border:1px solid #1f2b3f;
+    border-radius:14px;padding:20px 24px;margin-bottom:40px;
+  }
+  .toc h2{font-size:1rem;color:#7fb0ff;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+  .toc ol{margin-left:20px;color:#9fb0cc}
+  .toc li{margin-bottom:6px}
+  .toc a{color:#b8c9e0;text-decoration:none;transition:.2s}
+  .toc a:hover{color:#4da3ff}
+
+  section{margin-bottom:50px;scroll-margin-top:20px}
+  h2{
+    font-size:1.5rem;color:#fff;margin-bottom:6px;
+    display:flex;align-items:baseline;gap:12px;
+  }
+  h2 .n{
+    background:linear-gradient(135deg,#4da3ff,#9d6bff);
+    color:#fff;width:34px;height:34px;border-radius:9px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:.95rem;flex-shrink:0;
+  }
+  .lead{color:#8a9ab8;margin-bottom:20px;font-size:.98rem}
+
+  .box{
+    background:#111927;border:1px solid #1f2b3f;
+    border-radius:12px;padding:18px 22px;margin-bottom:14px;
+  }
+  .box h3{font-size:1.02rem;color:#cfe0ff;margin-bottom:6px}
+  .box p{color:#a8b6cc;font-size:.95rem}
+  .box ul{margin:8px 0 0 20px;color:#a8b6cc;font-size:.95rem}
+  .box li{margin-bottom:5px}
+
+  .note{
+    background:#16202e;border-left:4px solid #4da3ff;
+    border-radius:8px;padding:14px 18px;margin:14px 0;
+    color:#a8b6cc;font-size:.92rem;
+  }
+  .note b{color:#7fb0ff}
+
+  .warn{
+    background:#241a17;border-left:4px solid #ff8a4c;
+    border-radius:8px;padding:14px 18px;margin:14px 0;
+    color:#ffc9a8;font-size:.92rem;
+  }
+  .warn b{color:#ff8a4c}
+
+  .tip{
+    background:#142a20;border-left:4px solid #3ddc84;
+    border-radius:8px;padding:14px 18px;margin:14px 0;
+    color:#a8ffd0;font-size:.92rem;
+  }
+  .tip b{color:#3ddc84}
+
+  .steps{counter-reset:s;list-style:none}
+  .steps > li{position:relative;padding-left:52px;margin-bottom:22px}
+  .steps > li::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:0;top:2px;
+    width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(135deg,#4da3ff,#9d6bff);
+    color:#fff;font-weight:700;font-size:.9rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps h3{font-size:1.02rem;color:#cfe0ff;margin-bottom:4px}
+  .steps p{color:#a8b6cc;font-size:.94rem;margin-bottom:6px}
+  .steps .how{
+    background:#0f1724;border-left:3px solid #ffd166;
+    border-radius:6px;padding:9px 14px;margin:6px 0;
+    font-size:.9rem;color:#e8d5a8;
+  }
+  .steps .how b{color:#ffd166}
+
+  table{
+    width:100%;border-collapse:collapse;margin:14px 0;
+    background:#111927;border-radius:10px;overflow:hidden;
+    font-size:.9rem;
+  }
+  th{background:#16202e;color:#cfe0ff;text-align:left;padding:10px 14px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px}
+  td{padding:10px 14px;border-top:1px solid #1c2636;color:#a8b6cc;vertical-align:top}
+  td b{color:#7fb0ff}
+  tr:hover td{background:#141d2b}
+
+  footer{
+    text-align:center;color:#5a6a86;font-size:.84rem;
+    padding-top:30px;border-top:1px solid #1c2636;margin-top:40px;
+  }
+
+  /* Финальный блок */
+  .farewell{
+    background:linear-gradient(160deg,#132a3f 0%,#141d2b 60%,#1a1530 100%);
+    border:1px solid #2a4a6a;
+    border-radius:20px;
+    padding:40px 30px;margin-top:50px;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .farewell::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 50% 0%,#4da3ff22,transparent 60%);
+    pointer-events:none;
+  }
+  .farewell .icon{
+    font-size:2.6rem;margin-bottom:14px;
+    display:block;
+  }
+  .farewell h2{
+    font-size:1.7rem;color:#fff;margin-bottom:14px;
+    display:block;text-align:center;
+  }
+  .farewell p{
+    color:#a8b6cc;font-size:1rem;max-width:520px;
+    margin:0 auto 10px;
+  }
+  .farewell .sign{
+    margin-top:20px;color:#7fb0ff;font-size:.95rem;font-weight:600;
+  }
+
+  @media (max-width:600px){
+    header h1{font-size:1.6rem}
+    h2{font-size:1.25rem}
+    .steps > li{padding-left:46px}
+    .farewell{padding:30px 20px}
+    .farewell h2{font-size:1.35rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Как собрать и разобрать компьютер</h1>
+  <p>Понятный текстовый гайд без картинок: что за чем идёт, что куда вставлять и чего нельзя делать.</p>
+  <div class="meta">
+    <span>⏱️ 30–60 минут</span>
+    <span>🧰 Нужна одна отвёртка</span>
+    <span>🎯 Для новичков</span>
+  </div>
+</header>
+
+<div class="toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#before">Что нужно знать до начала</a></li>
+    <li><a href="#tools">Инструменты и подготовка</a></li>
+    <li><a href="#parts">Из чего состоит ПК</a></li>
+    <li><a href="#assemble">Пошаговая сборка</a></li>
+    <li><a href="#cables">Какой кабель куда</a></li>
+    <li><a href="#disassemble">Пошаговая разборка</a></li>
+    <li><a href="#problems">Если что-то не работает</a></li>
+  </ol>
+</div>
+
+<!-- 1 -->
+<section id="before">
+  <h2><span class="n">1</span> Что нужно знать до начала</h2>
+  <p class="lead">Три вещи, которые сэкономят вам время и деньги.</p>
+
+  <div class="box">
+    <h3>Порядок сборки важен</h3>
+    <p>Сначала процессор и память — на плате, лежащей на столе. Потом плата крепится в корпус. Только потом — остальное. Если поставить плату в корпус сразу, вставлять процессор будет неудобно и рискованно.</p>
+  </div>
+  <div class="box">
+    <h3>Порядок разборки — обратный</h3>
+    <p>Снимаем всё в точности наоборот: сначала то, что поставили последним. Если при сборке вы шли «плата → процессор → кулер», то при разборке идёте «кулер → процессор → плата».</p>
+  </div>
+  <div class="box">
+    <h3>Детали боятся статики и силы</h3>
+    <p>Перед работой коснитесь заземлённого металла (например, батареи), чтобы снять статическое электричество. И никогда не давите на деталь, если она не входит — значит, вы делаете что-то не так.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="tools">
+  <h2><span class="n">2</span> Инструменты и подготовка</h2>
+  <p class="lead">Много не нужно — достаточно базового набора.</p>
+
+  <div class="box">
+    <h3>Что понадобится</h3>
+    <ul>
+      <li><b>Крестовая отвёртка</b> (обычная, среднего размера) — для всех винтов.</li>
+      <li><b>Чистый стол</b> без ковров и ворсистых тканей.</li>
+      <li><b>Хорошее освещение.</b></li>
+      <li><b>Небольшая ёмкость</b> для винтов, чтобы не потерять.</li>
+    </ul>
+  </div>
+
+  <div class="warn">⚠️ <b>Обязательно:</b> выключите компьютер, выньте вилку из розетки и нажмите кнопку включения на 5 секунд — так разрядятся конденсаторы блока питания.</div>
+
+  <div class="tip">💡 <b>Совет:</b> фотографируйте каждый этап на телефон. Если что-то забудете — по фото легко вспомнить, как было.</div>
+</section>
+
+<!-- 3 -->
+<section id="parts">
+  <h2><span class="n">3</span> Из чего состоит ПК</h2>
+  <p class="lead">Коротко о каждой детали и её роли.</p>
+
+  <div class="box">
+    <h3>Материнская плата</h3>
+    <p>Большая плата, к которой подключается всё остальное. На ней есть сокет для процессора, слоты для памяти, разъёмы для видеокарты, дисков и питания.</p>
+  </div>
+  <div class="box">
+    <h3>Процессор (CPU)</h3>
+    <p>«Мозг» компьютера. Небольшая квадратная деталь, которая вставляется в сокет на материнской плате. Сверху на него ставится кулер.</p>
+  </div>
+  <div class="box">
+    <h3>Кулер</h3>
+    <p>Радиатор с вентилятором. Охлаждает процессор. Между процессором и кулером наносится термопаста.</p>
+  </div>
+  <div class="box">
+    <h3>Оперативная память (RAM)</h3>
+    <p>Длинные узкие планки. Вставляются в слоты справа от процессора. Обычно ставят две планки — в слоты 2 и 4.</p>
+  </div>
+  <div class="box">
+    <h3>Видеокарта (GPU)</h3>
+    <p>Отвечает за графику. Вставляется в длинный слот PCIe на плате. Ей нужно отдельное питание от блока питания.</p>
+  </div>
+  <div class="box">
+    <h3>Накопитель (SSD или HDD)</h3>
+    <p>Хранит систему и файлы. SSD 2.5" подключается двумя кабелями: SATA к плате и питание от блока. M.2 вставляется прямо в слот на плате.</p>
+  </div>
+  <div class="box">
+    <h3>Блок питания (БП)</h3>
+    <p>Превращает розеточное напряжение в нужное для деталей. От него идут кабели: 24-pin к плате, 8-pin к процессору, 6/8-pin к видеокарте, SATA к дискам.</p>
+  </div>
+  <div class="box">
+    <h3>Корпус</h3>
+    <p>«Дом» для всех деталей. Внутри есть стойки для платы, место для блока питания и корзины для дисков.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="assemble">
+  <h2><span class="n">4</span> Пошаговая сборка</h2>
+  <p class="lead">Идём строго по порядку — от процессора до первого включения.</p>
+
+  <ol class="steps">
+    <li>
+      <h3>Достаньте материнскую плату и положите на стол</h3>
+      <p>На коробку от платы или на антистатический пакет. Пока ничего в корпус не ставим.</p>
+    </li>
+
+    <li>
+      <h3>Установите процессор в сокет</h3>
+      <p>Найдите на плате квадратный сокет с металлическим рычажком. Нажмите на рычажок, отведите его вверх и поднимите крышку.</p>
+      <div class="how">📍 <b>Куда:</b> в сокет. На процессоре и на сокете есть маленький треугольник — они должны совпасть. Опустите процессор плавно, без нажима. Затем закройте крышку и верните рычажок до щелчка.</div>
+      <div class="warn">⚠️ Не давите! Если процессор не ложится ровно — проверьте ориентацию. Погнутые контакты сокета не восстановить.</div>
+    </li>
+
+    <li>
+      <h3>Нанесите термопасту и поставьте кулер</h3>
+      <p>Капля термопасты размером с горошину — в центр крышки процессора. Кулер сам разнесёт её.</p>
+      <div class="how">📍 <b>Куда:</b> кулер ставится сверху на процессор. Крепления совмещаются с отверстиями вокруг сокета. Прикручивайте по диагонали (крест-накрест), чтобы давление было равномерным. Провод вентилятора — в разъём <b>CPU_FAN</b> на плате (обычно 4 pin рядом с сокетом).</div>
+    </li>
+
+    <li>
+      <h3>Установите оперативную память</h3>
+      <p>Отогните пластиковые защёлки у слотов DIMM (они справа от процессора).</p>
+      <div class="how">📍 <b>Куда:</b> в слоты DIMM. На планке есть выемка — она должна совпасть с выступом в слоте. Вставляйте под углом 90° и нажмите до щелчка защёлок. Если слотов четыре, а планок две — ставьте в слоты <b>2 и 4</b> (считая от процессора).</div>
+    </li>
+
+    <li>
+      <h3>Закрепите материнскую плату в корпусе</h3>
+      <p>Положите корпус на бок. Вкрутите в него латунные стойки — они должны совпадать с отверстиями на плате.</p>
+      <div class="how">📍 <b>Куда:</b> плата ложится на стойки, затем прикручивается винтами по углам. Не оставляйте лишние стойки под платой — они могут замкнуть дорожки.</div>
+    </li>
+
+    <li>
+      <h3>Установите блок питания</h3>
+      <p>Вставьте БП в отведённое место (обычно снизу корпуса) и закрепите винтами. Кабели пока не подключайте — это удобнее сделать позже.</p>
+    </li>
+
+    <li>
+      <h3>Установите накопитель</h3>
+      <p>SSD 2.5" закрепите в корзине корпуса. M.2 вставляется прямо в слот на плате и прикручивается маленьким винтом.</p>
+      <div class="how">📍 <b>Куда:</b> к SSD 2.5" идут два кабеля — SATA-кабель к любому SATA-порту на плате и кабель питания от блока. У SATA-кабеля Г-образный ключ, перевернуть его нельзя.</div>
+    </li>
+
+    <li>
+      <h3>Установите видеокарту</h3>
+      <p>Снимите заглушки сзади корпуса напротив слота PCIe x16.</p>
+      <div class="how">📍 <b>Куда:</b> в длинный слот <b>PCIe x16</b> на плате (обычно ближайший к процессору). Вставьте до щелчка защёлки, закрепите винтом сзади корпуса. Подключите питание 6/8-pin от блока питания.</div>
+    </li>
+
+    <li>
+      <h3>Подключите кабели питания и передней панели</h3>
+      <p>Самый ответственный момент. Подключайте по одному кабелю, сверяясь с таблицей ниже.</p>
+      <div class="how">📍 <b>Куда:</b> 24-pin — правый край платы. 8-pin CPU — верхний левый угол платы. 6/8-pin GPU — на видеокарте. Провода передней панели (Power SW, Reset SW, LED) — в колодку <b>F_PANEL</b> внизу справа на плате.</div>
+    </li>
+
+    <li>
+      <h3>Первый запуск</h3>
+      <p>Подключите монитор к видеокарте (не к плате!), клавиатуру, мышь. Включите тумблер на блоке питания и нажмите кнопку Power на корпусе.</p>
+      <div class="tip">💡 <b>Совет:</b> если компьютер не стартует — проверьте, до конца ли вставлены 24-pin и 8-pin, и включён ли тумблер на блоке питания.</div>
+    </li>
+  </ol>
+</section>
+
+<!-- 5 -->
+<section id="cables">
+  <h2><span class="n">5</span> Какой кабель куда</h2>
+  <p class="lead">Шпаргалка по разъёмам — чтобы ничего не перепутать.</p>
+
+  <table>
+    <tr>
+      <th>Кабель</th>
+      <th>Куда подключать</th>
+      <th>Как выглядит</th>
+    </tr>
+    <tr>
+      <td><b>24-pin ATX</b></td>
+      <td>Правый край материнской платы — самый большой разъём</td>
+      <td>Широкий, 24 контакта, с защёлкой</td>
+    </tr>
+    <tr>
+      <td><b>8-pin CPU</b></td>
+      <td>Верхний левый угол платы, рядом с сокетом</td>
+      <td>Два ряда по 4 контакта (иногда 4+4)</td>
+    </tr>
+    <tr>
+      <td><b>6/8-pin PCIe</b></td>
+      <td>На видеокарте, сверху или сбоку</td>
+      <td>6 или 8 контактов, часто 6+2</td>
+    </tr>
+    <tr>
+      <td><b>SATA</b></td>
+      <td>К накопителю и к SATA-порту на плате</td>
+      <td>Плоский, Г-образный, с защёлкой</td>
+    </tr>
+    <tr>
+      <td><b>Molex</b></td>
+      <td>Старые диски, вентиляторы, подсветка</td>
+      <td>4 круглых контакта в один ряд</td>
+    </tr>
+    <tr>
+      <td><b>F_PANEL</b></td>
+      <td>Нижний правый угол платы</td>
+      <td>Маленькие провода: Power SW, Reset SW, Power LED, HDD LED</td>
+    </tr>
+    <tr>
+      <td><b>CPU_FAN</b></td>
+      <td>Рядом с сокетом процессора</td>
+      <td>4 pin (иногда 3 pin), подписан на плате</td>
+    </tr>
+  </table>
+
+  <div class="warn">⚠️ <b>Важно:</b> у каждого разъёма есть ключ — форма, которая не даёт вставить его неправильно. Если кабель не входит — не давите, а переверните.</div>
+</section>
+
+<!-- 6 -->
+<section id="disassemble">
+  <h2><span class="n">6</span> Пошаговая разборка</h2>
+  <p class="lead">Всё в обратном порядке: сначала снимаем то, что ставили последним.</p>
+
+  <ol class="steps">
+    <li>
+      <h3>Обесточьте компьютер</h3>
+      <p>Выключите ПК, выньте вилку из розетки, нажмите кнопку Power на 5 секунд. Отсоедините все кабели снаружи.</p>
+    </li>
+    <li>
+      <h3>Снимите боковые крышки корпуса</h3>
+      <p>Открутите винты сзади и сдвиньте крышки. Положите корпус на бок.</p>
+    </li>
+    <li>
+      <h3>Отключите все кабели внутри</h3>
+      <p>24-pin, 8-pin CPU, питание видеокарты, SATA, провода передней панели. Запомните или сфотографируйте расположение.</p>
+    </li>
+    <li>
+      <h3>Снимите видеокарту</h3>
+      <p>Открутите винт крепления сзади корпуса, нажмите на защёлку слота PCIe и выньте карту плавно вверх.</p>
+    </li>
+    <li>
+      <h3>Снимите оперативную память</h3>
+      <p>Отогните защёлки слотов DIMM и выньте планки. Держите за края, не касаясь контактов.</p>
+    </li>
+    <li>
+      <h3>Снимите кулер</h3>
+      <p>Отключите провод вентилятора от CPU_FAN. Открутите крепления радиатора. Аккуратно снимите кулер — термопаста может прилипать.</p>
+    </li>
+    <li>
+      <h3>Снимите процессор</h3>
+      <p>Откройте рычажок сокета, поднимите крышку и выньте процессор. Держите за края.</p>
+    </li>
+    <li>
+      <h3>Достаньте материнскую плату</h3>
+      <p>Открутите винты крепления к стойкам и выньте плату. Не тяните за разъёмы.</p>
+    </li>
+    <li>
+      <h3>Снимите блок питания и накопители</h3>
+      <p>Открутите БП и выньте его. Накопители отсоедините от корзины и кабелей.</p>
+    </li>
+  </ol>
+
+  <div class="tip">💡 <b>Совет:</b> снятые винты складывайте в одну ёмкость, а детали — на антистатический пакет или коробку. Так ничего не потеряется.</div>
+</section>
+
+<!-- 7 -->
+<section id="problems">
+  <h2><span class="n">7</span> Если что-то не работает</h2>
+  <p class="lead">Частые проблемы и что проверить в первую очередь.</p>
+
+  <div class="box">
+    <h3>Компьютер не включается</h3>
+    <ul>
+      <li>Включён ли тумблер на блоке питания.</li>
+      <li>До конца ли вставлен 24-pin и 8-pin CPU.</li>
+      <li>Правильно ли подключены провода передней панели (Power SW).</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Включается, но нет изображения</h3>
+    <ul>
+      <li>Монитор подключён к видеокарте, а не к материнской плате.</li>
+      <li>До конца ли вставлена видеокарта и подключено её питание.</li>
+      <li>До конца ли вставлена оперативная память.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Компьютер выключается сам</h3>
+    <ul>
+      <li>Не перегревается ли процессор — проверьте, работает ли вентилятор кулера.</li>
+      <li>Достаточно ли мощности блока питания.</li>
+      <li>Не забыли ли нанести термопасту.</li>
+    </ul>
+  </div>
+
+  <div class="warn">⚠️ <b>Если сомневаетесь — не включайте.</b> Лучше перепроверить все подключения ещё раз, чем рисковать деталями.</div>
+</section>
+
+<!-- ФИНАЛЬНЫЙ БЛОК -->
+<section class="farewell" id="farewell">
+  <span class="icon">🙌</span>
+  <h2>Надеемся, мы вам помогли!</h2>
+  <p>Теперь вы знаете, как собрать и разобрать компьютер — что за чем идёт, куда вставлять каждый кабель и чего стоит опасаться.</p>
+  <p>Не бойтесь ошибиться: почти всё в сборке ПК обратимо. Главное — не торопиться и не давить на детали.</p>
+  <p class="sign">Желаем удачи и лёгкой сборки! 🚀🖥️</p>
+</section>
+
+<footer>
+  Текстовый гайд по сборке и разборке ПК • 2025
+</footer>
+
+</div>
+</body>
+</html>
